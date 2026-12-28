@@ -223,7 +223,7 @@ fn inline(s: &str) -> String {
 mod tests {
     use super::*;
 
-    const GH: &str = r###"{"assets":[{"name":"checksums.txt","url":"https://github.com/Zovaris/lena/releases/download/v0.3.0/checksums.txt"},{"name":"install.sh","url":"https://x/install.sh"},{"name":"Lena-0.3.0-macos-universal.zip","url":"https://github.com/Zovaris/lena/releases/download/v0.3.0/Lena-0.3.0-macos-universal.zip"}],"body":"## What's Changed\r\n* feat: an updater by @someone in https://github.com/Zovaris/lena/pull/41\r\n","tagName":"v0.3.0"}"###;
+    const GH: &str = r###"{"assets":[{"name":"checksums.txt","url":"https://github.com/sthbryan/lena/releases/download/v0.3.0/checksums.txt"},{"name":"install.sh","url":"https://x/install.sh"},{"name":"Lena-0.3.0-macos-universal.zip","url":"https://github.com/sthbryan/lena/releases/download/v0.3.0/Lena-0.3.0-macos-universal.zip"}],"body":"## What's Changed\r\n* feat: an updater by @someone in https://github.com/sthbryan/lena/pull/41\r\n","tagName":"v0.3.0"}"###;
 
     #[test]
     fn a_release_comes_out_of_gh_json() {
@@ -290,12 +290,12 @@ mod tests {
 
     #[test]
     fn notes_read_as_plain_lines() {
-        let notes = "## What's Changed\n* fix: **bold** `code` by @a in https://github.com/Zovaris/lena/pull/28\n- see [the docs](https://x.y/docs) [sic]\n\n\n\n**Full Changelog**: https://github.com/Zovaris/lena/compare/v0.2.0...v0.3.0\n\n";
+        let notes = "## What's Changed\n* fix: **bold** `code` by @a in https://github.com/sthbryan/lena/pull/28\n- see [the docs](https://x.y/docs) [sic]\n\n\n\n**Full Changelog**: https://github.com/sthbryan/lena/compare/v0.2.0...v0.3.0\n\n";
         let lines = plain(notes);
         let texts: Vec<&str> = lines.iter().map(|l| l.text.as_str()).collect();
         assert_eq!(texts, ["• Bold code", "• See the docs [sic]"]);
         let ours = plain(
-            "## Fixes\n- feat(ui)!: a scoped change by @b\n- note: keep me\n\n## New Contributors\n* @c made their first contribution in https://github.com/Zovaris/lena/pull/9\n\nhttps://example.com/x\n",
+            "## Fixes\n- feat(ui)!: a scoped change by @b\n- note: keep me\n\n## New Contributors\n* @c made their first contribution in https://github.com/sthbryan/lena/pull/9\n\nhttps://example.com/x\n",
         );
         let texts: Vec<&str> = ours.iter().map(|l| l.text.as_str()).collect();
         assert_eq!(texts, ["Fixes", "• A scoped change", "• Note: keep me"]);

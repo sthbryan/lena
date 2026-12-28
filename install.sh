@@ -1,7 +1,7 @@
 #!/bin/sh
 # Installs Lena, the macOS terminal:
-#   curl -fsSL https://raw.githubusercontent.com/Zovaris/lena/main/install.sh | sh           # latest
-#   curl -fsSL https://raw.githubusercontent.com/Zovaris/lena/main/install.sh | sh -s 0.3.0  # pinned
+#   curl -fsSL https://raw.githubusercontent.com/sthbryan/lena/main/install.sh | sh           # latest
+#   curl -fsSL https://raw.githubusercontent.com/sthbryan/lena/main/install.sh | sh -s 0.3.0  # pinned
 #   ... | sh -s -- --dry-run   # print the plan only
 # LENA_VERSION=0.3.0 pins the version too. Downloads Lena-<version>-macos-universal.zip (or the
 # arm64 zip on Apple silicon when a release has no universal one) from the GitHub release, checks
@@ -9,7 +9,7 @@
 # ~/Applications when /Applications is not writable. Lena is not notarized: the installer clears
 # the quarantine attribute and signs the app ad hoc if its signature does not verify.
 set -eu
-repo=Zovaris/lena
+repo=sthbryan/lena
 limit=${LENA_DOWNLOAD_TIMEOUT:-120}
 version=; dry=
 for a in "$@"; do

@@ -14,7 +14,7 @@ use crate::panes::Split;
 use crate::theme::{color, p};
 
 /// Where the docs live.
-const DOCS: &str = "https://github.com/Zovaris/lena/blob/main/docs/";
+const DOCS: &str = "https://github.com/sthbryan/lena/blob/main/docs/";
 
 /// The actions the getting-started topic lists.
 const START: [Action; 5] = [

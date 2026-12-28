@@ -14,7 +14,7 @@ use std::process::{Command, ExitCode};
 use crate::bundle::{self, APP_NAME, mkdir, package_version, run, write};
 
 /// The repository the release is published to.
-const REPO: &str = "Zovaris/lena";
+const REPO: &str = "sthbryan/lena";
 
 /// The Homebrew cask, with the version and sha256 the release fills in. It is published in the
 /// tap (`sthbryan/homebrew-tap`, `Casks/lena.rb`), not kept in this repository.
@@ -22,10 +22,10 @@ const CASK: &str = r##"cask "lena" do
   version "0.1.0"
   sha256 "0000000000000000000000000000000000000000000000000000000000000000"
 
-  url "https://github.com/Zovaris/lena/releases/download/v#{version}/Lena-#{version}-macos-universal.zip"
+  url "https://github.com/sthbryan/lena/releases/download/v#{version}/Lena-#{version}-macos-universal.zip"
   name "Lena"
   desc "Terminal with tab groups, split panes and git, Docker and system panels"
-  homepage "https://github.com/Zovaris/lena"
+  homepage "https://github.com/sthbryan/lena"
 
   livecheck do
     url :url

@@ -89,7 +89,7 @@ Use the bundle identifier rather than `open -a Lena`, which can pick another app
 ## Releasing
 
 A release is a pushed tag `v<version>` matching `version` in `app/Cargo.toml`. It publishes, on
-the GitHub release of `Zovaris/lena`:
+the GitHub release of `sthbryan/lena`:
 
 - `Lena-<version>-macos-universal.zip`: `Lena.app` for Apple silicon and Intel (`lipo`), zipped
   with `ditto -c -k --keepParent` so the signature survives;
@@ -118,6 +118,6 @@ already published. The release workflow prints it in the run summary. Copy it to
 
 ### Update check
 
-`app/src/services/update/mod.rs` asks for the latest release of `Zovaris/lena` (`gh` first, then
+`app/src/services/update/mod.rs` asks for the latest release of `sthbryan/lena` (`gh` first, then
 the public API through `curl`). Without `gh` signed in, that only works once the repository is
 public; so do `install.sh` and the cask's download.

@@ -52,7 +52,7 @@ fn the_automatic_check_runs_at_most_once_a_day() {
 
 #[test]
 fn the_installer_line_names_the_repository() {
-    assert!(SCRIPT_UPGRADE.contains("Zovaris/lena/main/install.sh"));
+    assert!(SCRIPT_UPGRADE.contains("sthbryan/lena/main/install.sh"));
 }
 
 #[test]

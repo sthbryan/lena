@@ -53,8 +53,8 @@ Without Homebrew, the installer downloads the latest release, checks it against 
 `checksums.txt` and puts `Lena.app` in `/Applications` (or `~/Applications`):
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Zovaris/lena/main/install.sh | sh
-curl -fsSL https://raw.githubusercontent.com/Zovaris/lena/main/install.sh | sh -s 0.3.0   # a given version
+curl -fsSL https://raw.githubusercontent.com/sthbryan/lena/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/sthbryan/lena/main/install.sh | sh -s 0.3.0   # a given version
 ```
 
 Lena is signed ad hoc and not notarized yet. Both ways clear the quarantine attribute for you; if
@@ -149,7 +149,7 @@ for now; the code keeps Linux in mind, but nothing is built or tested there yet.
 Needs a Mac and Rust (the toolchain is pinned in `rust-toolchain.toml`; `rustup` picks it up).
 
 ```bash
-git clone https://github.com/Zovaris/lena.git
+git clone https://github.com/sthbryan/lena.git
 cd lena
 cargo run --release
 cargo xtask bundle    # target/release/Lena.app, signed ad hoc
